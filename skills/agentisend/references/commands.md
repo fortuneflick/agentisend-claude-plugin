@@ -27,7 +27,7 @@ codes: 0 ok, 1 the API refused, 2 you made a mistake.
 
 Send one email. Use - with --text-file/--html-file to read the body from stdin.
 
-Options: `--from`, `--to`, `--cc`, `--bcc`, `--reply-to`, `--subject`, `--html`, `--text`, `--html-file`, `--text-file`, `--tag`, `--scheduled-at`, `--timezone`, `--idempotency-key`
+Options: `--from`, `--to`, `--cc`, `--bcc`, `--reply-to`, `--subject`, `--html`, `--text`, `--html-file`, `--text-file`, `--tag`, `--scheduled-at`, `--timezone`, `--idempotency-key`, `--content-check`
 
 ### `agentisend emails get`
 

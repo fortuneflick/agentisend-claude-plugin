@@ -19,7 +19,8 @@
         "tag",
         "scheduled-at",
         "timezone",
-        "idempotency-key"
+        "idempotency-key",
+        "content-check"
       ]
     },
     {

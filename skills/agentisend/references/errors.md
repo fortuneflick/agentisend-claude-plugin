@@ -22,6 +22,7 @@ stopped you.
 | `domain_field_immutable` | no | Add a new domain with POST /domains. PATCH /domains/:id accepts click_tracking, open_tracking, tracking_subdomain, and tls_mode only. |
 | `open_tracking_on_transactional` | no | Leave open tracking off for receipts, password resets, and alerts. Turn it on for broadcasts if you want open counts. |
 | `header_replaced` | no | Nothing to do for this send. To use your own unsubscribe link, send without topic_id and set List-Unsubscribe in headers from a verified domain. |
+| `content_check` | no | Read the reasons and change the message. A send is not refused for this score. POST /emails/preflight returns the same object before you send. |
 | `html_clipped_by_gmail` | no | Cut the HTML under 102 KB: inline less CSS, drop comments and whitespace, and link to long content instead of including it. POST /emails/lint checks it before you send. |
 | `link_domain_listed` | no | Link to a domain that is not listed, or ask the list to review the domain. Check a domain with POST /emails/preflight before sending. |
 | `domain_already_exists` | no | Use the existing domain from GET /domains. A person removes a domain in the console under Domains. |
