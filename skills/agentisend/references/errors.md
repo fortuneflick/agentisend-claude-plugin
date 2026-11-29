@@ -130,4 +130,6 @@ stopped you.
 | `appsumo_ticket_invalid` | no | Enter your AppSumo license key on the redemption page, or start again from AppSumo. |
 | `appsumo_lookup_limited` | wait 60s | Wait a minute and enter the license key again. |
 | `lifetime_sold_on_appsumo` | no | Buy a lifetime plan from the AppSumo deal linked in Settings → Billing. |
+| `inbox_grant_required` | no | Add read, draft, or send for this inbox with PATCH /api-keys/:id, or create a key with POST /api-keys. |
+| `inbox_scoped_key` | no | Use a key that is not limited to inboxes, or call GET /inboxes for the inboxes on this key. |
 | `sign_in_check_required` | no | Complete the check on the sign-in page, then ask for another code with the token it returns. |
