@@ -132,4 +132,5 @@ stopped you.
 | `lifetime_sold_on_appsumo` | no | Buy a lifetime plan from the AppSumo deal linked in Settings → Billing. |
 | `inbox_grant_required` | no | Add read, draft, or send for this inbox with PATCH /api-keys/:id, or create a key with POST /api-keys. |
 | `inbox_scoped_key` | no | Use a key that is not limited to inboxes, or call GET /inboxes for the inboxes on this key. |
+| `inbox_recipient_refused` | no | Change the recipient, or update who this inbox may email with PATCH /inboxes/{id}. |
 | `sign_in_check_required` | no | Complete the check on the sign-in page, then ask for another code with the token it returns. |
