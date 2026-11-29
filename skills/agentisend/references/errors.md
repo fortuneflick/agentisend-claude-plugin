@@ -102,6 +102,7 @@ stopped you.
 | `dedicated_ip_assigned_by_us` | no | Ask support for a dedicated IP (available on Scale, about $30 a month, warmup included). Once it is assigned, GET /dedicated-ips lists it and GET /dedicated-ips/ramp shows the warmup curve it follows. |
 | `webhook_endpoint_limit_reached` | no | Delete an endpoint you no longer use with DELETE /webhooks/:id, or send more event types to one you keep — an endpoint takes a list of events. |
 | `rate_ceiling_exceeded` | wait 60s | Wait the seconds below and send the same request again. Raising the ceiling is a person’s decision, made in the console; a key cannot raise its own. |
+| `event_feed_busy` | wait 2s | Wait for one of them to finish, then call GET /events again. One key can have five waits at once. |
 | `daily_quota_exceeded` | no | Upgrade the plan or wait for the UTC reset; see GET /usage for what this account has spent. |
 | `monthly_quota_exceeded` | no | Upgrade the plan or wait for the cycle reset; see GET /usage for what this account has spent. |
 | `rate_limiter_unavailable` | wait 5s | Retry in a few seconds. Nothing was sent and nothing was changed — writes are refused rather than run unmetered against a shared sending reputation. |
