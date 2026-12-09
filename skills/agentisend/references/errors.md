@@ -39,6 +39,8 @@ stopped you.
 | `domain_not_claimable` | no | A claim moves a domain that another account has verified. If no one has verified it, add it with POST /domains. If it belongs to us or is blocked, write to hello@agentisend.com and name the domain. |
 | `domain_sending_disabled` | no | Turn it back on with PATCH /domains/:id and {"capabilities": {"sending": "enabled"}}, or send from another domain. |
 | `inbound_sender_refused` | no | Change who may write with POST /domains/:id/inbound-rules, or set inbound_policy with PATCH /domains/:id. |
+| `member_not_on_account` | no | Invite them from the team page. Add the copy after they join. The address is the one they sign in with. |
+| `member_forward_limit` | no | Remove one with DELETE /domains/:id/member-forwards/:rule_id or DELETE /inboxes/:id/member-forwards/:rule_id, then add the new person. |
 | `domain_not_verified` | no | If it is pending, publish the required records from GET /domains/:id; checks continue for 72 hours. Test now by sending to an address ending in @simulator.agentisend.com. If it is not registered, POST /domains first. If it is failed, GET /domains/:id names the record to fix, then POST /domains/:id/verify to reopen the window. |
 | `onboarding_recipient_not_a_member` | no | Send to a member sign-in address, or verify a domain with POST /domains and send from that domain. |
 | `onboarding_shape_refused` | no | Omit those fields, or verify a domain with POST /domains and send from that domain. |
@@ -71,6 +73,7 @@ stopped you.
 | `charge_not_this_account` | no | Open the account and refund a payment listed on it. |
 | `plan_not_purchasable` | no | Pass one of the tier ids listed under `plans` by GET /billing/plan (starter, pro, scale) to POST /billing/checkout. |
 | `overage_cap_reached` | no | Raise the overage ceiling or move up a plan in Settings → Billing, or wait until the reset date in this error. |
+| `overage_spend_cap_reached` | no | Raise the spend cap in Settings → Billing, or wait until the reset date in this error. |
 | `overage_not_on_plan` | no | Choose a paid plan in Settings → Billing, then turn overage on. |
 | `daily_limit_reached` | no | Wait for 00:00 UTC, or upgrade in Settings → Billing — every paid plan has no daily cap. |
 | `term_not_on_sale` | no | Pass one of the terms listed under `terms_on_sale` by GET /billing/plan (monthly and yearly) to POST /billing/checkout. |
@@ -79,6 +82,7 @@ stopped you.
 | `billing_customer_missing` | no | Start a subscription with POST /billing/checkout first; the customer portal only exists once a checkout has run. |
 | `stripe_signature_invalid` | no | Only the billing service calls POST /webhooks/stripe. Use the signing secret for this endpoint in this mode, and deliver the body unmodified. |
 | `invalid_api_key` | no | Create a new key with POST /api-keys; deleted keys cannot be restored. |
+| `ip_not_allowlisted` | no | Call from an address on the list, or replace the list with PATCH /api-keys/{id} and ip_allowlist. An empty list removes the restriction. A person signed in to the console can change it from any address. |
 | `restricted_api_key` | no | Use a full_access key (POST /api-keys with permission=full_access) for management endpoints. |
 | `insufficient_role` | no | Ask an owner to make the change, or to raise your role with PATCH /team/members/:id. |
 | `last_owner_required` | no | Promote another member to owner with PATCH /team/members/:id first, then retry. |
@@ -88,6 +92,7 @@ stopped you.
 | `invite_email_mismatch` | no | Sign out, sign in as the invited address, then open the invitation link again — POST /invite/:token/accept binds the membership to the signed-in address. |
 | `already_in_account` | no | Leave the current account first, or ask the inviter to send the invitation to an address that has no account. |
 | `domain_scope_violation` | no | Send from the scoped domain, or create a key without a domain scope via POST /api-keys. |
+| `domain_not_in_key_scope` | no | Work on the domain this key is limited to (GET /domains lists it), or use a key without a domain limit for every other domain on the account. |
 | `not_found` | no | List that resource on this account and use an id from the list. For a domain, GET /domains accepts the id or the domain name. A path that is not a route is a typo in the URL. |
 | `session_expired` | no | Reconnect your AI client so it opens a new connection, then retry the request. |
 | `payload_too_large` | no | Send a smaller body. Most endpoints accept 1 MB. Sends (POST /emails, /emails/batch, replies) and template, broadcast and automation edits accept 50 MB, which fits 40 MB of attachments after base64. /mcp accepts 1 MB per JSON-RPC call. |
@@ -134,4 +139,5 @@ stopped you.
 | `inbox_grant_required` | no | Add read, draft, or send for this inbox with PATCH /api-keys/:id, or create a key with POST /api-keys. |
 | `inbox_scoped_key` | no | Use a key that is not limited to inboxes, or call GET /inboxes for the inboxes on this key. |
 | `inbox_recipient_refused` | no | Change the recipient, or update who this inbox may email with PATCH /inboxes/{id}. |
+| `precondition_failed` | no | Read the record again and send its etag in the If-Match header, then repeat the edit. |
 | `sign_in_check_required` | no | Complete the check on the sign-in page, then ask for another code with the token it returns. |

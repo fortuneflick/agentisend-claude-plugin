@@ -85,6 +85,10 @@ Undo a kill switch. A person signed in to the console does this; a key is refuse
 
 This account's standing and the reasons behind it.
 
+### `agentisend deliverability note`
+
+Yesterday: sent, delivered, bounced, complaints, and one thing to do.
+
 ### `agentisend doctor`
 
 Check credentials, reachability, kill switch, budget, domains and standing.
