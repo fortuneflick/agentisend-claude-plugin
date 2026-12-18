@@ -64,6 +64,8 @@ stopped you.
 | `recipient_ramp` | no | The next recipient slot opens at the time named in this response. POST /emails again after that. Until then, send only to recipients this key has already reached. |
 | `new_sender_pace` | wait 3600s | Nothing accepted is lost: the waiting mail is sent automatically as the allowance frees. Mail to people this account has already reached is not limited, so send that now. For new people, POST /emails again after retry_after_seconds. GET /account shows sending_reach. |
 | `content_refused` | no | The message names the field and what matched in it. Remove or change that part and send again. POST /emails/preflight runs the same check without sending anything. |
+| `broadcasts_not_open` | no | Send receipts, codes and other one-to-one mail as usual. Send the newsletter or announcement once broadcasts open, or contact support if you are moving an existing opted-in list. |
+| `mass_mailing_refused` | no | Send newsletters, announcements and promotions as a broadcast to people who opted in. If this really is transactional mail, contact support. |
 | `recipient_blocklisted` | no | Send to a different address. An address ending in @simulator.agentisend.com is never blocked. |
 | `missing_api_key` | no | Create an API key at https://console.agentisend.com/api-keys and send "Authorization: Bearer as_...". MCP clients can connect with OAuth instead of a key. |
 | `session_required` | no | Sign in to the console, then retry. API keys cannot call this route. |
@@ -76,7 +78,7 @@ stopped you.
 | `overage_cap_reached` | no | Raise the overage ceiling or move up a plan in Settings → Billing, or wait until the reset date in this error. |
 | `overage_spend_cap_reached` | no | Raise the spend cap in Settings → Billing, or wait until the reset date in this error. |
 | `overage_not_on_plan` | no | Choose a paid plan in Settings → Billing, then turn overage on. |
-| `daily_limit_reached` | no | Wait for 00:00 UTC, or upgrade in Settings → Billing — every paid plan has no daily cap. |
+| `daily_limit_reached` | no | Wait for 00:00 UTC, or upgrade in Settings → Billing — every paid plan has no daily cap on total emails. |
 | `term_not_on_sale` | no | Pass one of the terms listed under `terms_on_sale` by GET /billing/plan (monthly and yearly) to POST /billing/checkout. |
 | `subscription_active` | no | Change plans with POST /billing/portal. The billing portal prorates the change and shows the amount before it is confirmed. Checkout is only for an account with no subscription. |
 | `portal_change_unavailable` | no | Write to Support and we will make the change for you. |
