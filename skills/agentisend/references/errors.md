@@ -62,6 +62,7 @@ stopped you.
 | `agent_signup_code_rejected` | no | Enter the 6-digit code from the email, or POST /agent/sign-up again after it expires to send another. |
 | `agent_unconfirmed` | no | POST /agent/verify with the 6-digit code the human received. Until then every recipient has to be that address. |
 | `recipient_ramp` | no | The next recipient slot opens at the time named in this response. POST /emails again after that. Until then, send only to recipients this key has already reached. |
+| `new_sender_pace` | wait 3600s | Nothing accepted is lost: the waiting mail is sent automatically as the allowance frees. Mail to people this account has already reached is not limited, so send that now. For new people, POST /emails again after retry_after_seconds. GET /account shows sending_reach. |
 | `content_refused` | no | The message names the field and what matched in it. Remove or change that part and send again. POST /emails/preflight runs the same check without sending anything. |
 | `recipient_blocklisted` | no | Send to a different address. An address ending in @simulator.agentisend.com is never blocked. |
 | `missing_api_key` | no | Create an API key at https://console.agentisend.com/api-keys and send "Authorization: Bearer as_...". MCP clients can connect with OAuth instead of a key. |
