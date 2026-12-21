@@ -53,7 +53,7 @@ stopped you.
 | `spf_conflict` | no | Replace the existing TXT with the merged record we return. This is advice: the domain can verify and send without the apex SPF once the return-path records resolve. |
 | `spf_lookup_limit` | no | Do not add a second SPF record. Rely on the return-path SPF, which is required anyway. The apex SPF is advice and never blocks sending. |
 | `service_unavailable` | no | Retry after the seconds given in Retry-After. If it persists beyond a few minutes, check the public status page (GET /status) for the affected component. |
-| `account_suspended` | no | Read the enforcement policy at https://agentisend.com/policy/enforcement, then contact hello@agentisend.com to appeal. |
+| `account_suspended` | no | If you think this is a mistake, open a support ticket at https://console.agentisend.com/support/new and a person will look at it. |
 | `account_sandboxed` | no | Verify the recipient domain with POST /domains + POST /domains/:id/verify, or file POST /trust/appeal for a person to review this account. |
 | `review_sandbox_recipient_only` | no | Send to an address ending in @simulator.agentisend.com, or to reviewer@agentisend.com. Delivering to anyone else needs an account of your own: sign up at agentisend.com. |
 | `trust_throttled` | no | Send volume is temporarily capped because deliverability metrics crossed a published threshold. Check GET /trust/standing for the metric and value, file POST /trust/appeal if this is unexpected. |
@@ -62,7 +62,7 @@ stopped you.
 | `agent_signup_code_rejected` | no | Enter the 6-digit code from the email, or POST /agent/sign-up again after it expires to send another. |
 | `agent_unconfirmed` | no | POST /agent/verify with the 6-digit code the human received. Until then every recipient has to be that address. |
 | `recipient_ramp` | no | The next recipient slot opens at the time named in this response. POST /emails again after that. Until then, send only to recipients this key has already reached. |
-| `new_sender_pace` | wait 3600s | Nothing accepted is lost: the waiting mail is sent automatically as the allowance frees. Mail to people this account has already reached is not limited, so send that now. For new people, POST /emails again after retry_after_seconds. GET /account shows sending_reach. |
+| `new_sender_pace` | wait 3600s | Nothing accepted is lost: the waiting mail is sent automatically as the allowance frees. One-to-one transactional mail and mail to people this account has already reached are not limited, so send that now. For broadcast mail to new people, POST /emails again after retry_after_seconds. GET /account shows sending_reach. |
 | `content_refused` | no | The message names the field and what matched in it. Remove or change that part and send again. POST /emails/preflight runs the same check without sending anything. |
 | `broadcasts_not_open` | no | Send receipts, codes and other one-to-one mail as usual. Send the newsletter or announcement once broadcasts open, or contact support if you are moving an existing opted-in list. |
 | `mass_mailing_refused` | no | Send newsletters, announcements and promotions as a broadcast to people who opted in. If this really is transactional mail, contact support. |
